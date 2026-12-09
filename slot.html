@@ -228,30 +228,30 @@ var EQ=[
  "Où se trouve-t-il ?":["Sur le tore/mât de l'embarcation","Attacher à la saisine"],
  "À quoi sert-il ?":["Couteau insubmersible","Permet de trancher le filin d'amarrage à la fin de l'évacuation"]}},
 {n:"Haussière avec anneau",e:"⭕",r:{
- "Où se trouve-t-il ?":["Sur le tore de l'embarcation","Attacher à la saisine"],
- "À quoi sert-il ?":["Cordage et anneau en caoutchouc","Relier les embarcations entre elles","Récupérer un passager dans l'eau"]}},
+ "Où se trouve-t-elle ?":["Sur le tore de l'embarcation","Attacher à la saisine"],
+ "À quoi sert-elle ?":["Cordage et anneau en caoutchouc","Relier les embarcations entre elles","Récupérer un passager dans l'eau"]}},
 {n:"Ancre flottante",e:"⚓",r:{
- "Où se trouve-t-il ?":["Sur le tore de l'embarcation","Attacher à la saisine"],
- "À quoi sert-il ?":["Limite la dérive due au vent","Afin de rester au plus près du lieu du crash, donc de la dernière position connue de l'avion"]}},
+ "Où se trouve-t-elle ?":["Sur le tore de l'embarcation","Attacher à la saisine"],
+ "À quoi sert-elle ?":["Limite la dérive due au vent","Afin de rester au plus près du lieu du crash, donc de la dernière position connue de l'avion"]}},
 {n:"Écope",e:"🪣",r:{
- "Où se trouve-t-il ?":["Dans le conteneur de survie","Attacher à la saisine"],
- "À quoi sert-il ?":["Écope pliante","Vider l'eau contenue dans l'embarcation"]}},
+ "Où se trouve-t-elle ?":["Dans le conteneur de survie","Attacher à la saisine"],
+ "À quoi sert-elle ?":["Écope pliante","Vider l'eau contenue dans l'embarcation"]}},
 {n:"Éponge",e:"🧽",r:{
- "Où se trouve-t-il ?":["Dans le conteneur de survie","Attacher à la saisine"],
- "À quoi sert-il ?":["Sert à enlever le talc (toxique) du toit avant de récupérer l'eau de pluie"]}},
+ "Où se trouve-t-elle ?":["Dans le conteneur de survie","Attacher à la saisine"],
+ "À quoi sert-elle ?":["Sert à enlever le talc (toxique) du toit avant de récupérer l'eau de pluie"]}},
 {n:"Sac récupérateur d'eau de pluie",e:"💧",r:{
  "Où se trouve-t-il ?":["Dans le conteneur de survie","Attacher à la saisine","À fixer après avoir enlevé le talc"],
  "Où le fixer ?":["Canot : rigole en V prolongée par un embout","Toboggan : ouverture sur le toit (trou) prolongée par un tuyau"]}},
 {n:"Pompe à main",e:"🎈",r:{
- "Où se trouve-t-il ?":["Dans le conteneur de survie","Attacher à la saisine"],
- "À quoi sert-il ?":["Gonfler l'embarcation après évacuation et en cas de réparation","Écoper si munie d'un raccord"]}},
+ "Où se trouve-t-elle ?":["Dans le conteneur de survie","Attacher à la saisine"],
+ "À quoi sert-elle ?":["Gonfler l'embarcation après évacuation et en cas de réparation","Écoper si munie d'un raccord"]}},
 {n:"Kit de réparation",e:"🩹",r:{
  "Où se trouve-t-il ?":["Dans le conteneur de survie","Attacher à la saisine"],
  "À quoi sert-il ?":["Nécessaire de réparation","Permet d'effectuer des réparations d'urgence sur l'embarcation"],
  "Mode d'emploi (cônes)":["Choisir le cône adapté à la taille du trou et mettre en place","Préparer la surface (poncer, étaler la colle, choisir une rustine adaptée)","Enlever le cône et coller la rustine","Regonfler et surveiller"]}},
 {n:"Coupelles d'obturation",e:"🔩",r:{
- "Où se trouve-t-il ?":["Dans le conteneur de survie","Attacher à la saisine"],
- "À quoi sert-il ?":["Permet de réparer des déchirures sur le tore de l'embarcation"],
+ "Où se trouvent-elles ?":["Dans le conteneur de survie","Attacher à la saisine"],
+ "À quoi servent-elles ?":["Permet de réparer des déchirures sur le tore de l'embarcation"],
  "Mode d'emploi":["Sécuriser la coupelle en mettant la dragonne autour du poignet","Glisser la coupelle caoutchouc dans la déchirure, tirer la tige filetée","Placer la 2e coupelle sur la déchirure","Serrer l'écrou papillon et casser le fil métallique","Regonfler et surveiller"]}},
 {n:"Toboggan",e:"🛝",r:{
  "Non-convertible / convertible":["Non-convertible : destiné à une évacuation terrestre uniquement","Non-convertible : les passagers devront sauter bras et jambes tendus en avant","Convertible : peut être utilisé en terrestre comme en maritime","Convertible : équipé de mâts, d'un container de survie et de 2 tores superposés et indépendants","Convertible : peut être utilisé en survie maritime"],
@@ -645,7 +645,7 @@ function saveErr(){try{localStorage.setItem("ccaSlotErr",JSON.stringify(ERR))}ca
 function eqByName(n){for(var i=0;i<EQ.length;i++)if(EQ[i].n===n)return EQ[i];return null}
 function errItems(e){var q=eqByName(e.n);return e.ev?e.ev.items:(q&&q.r[e.rb])||[]}
 function errMissList(e){return errItems(e).filter(function(t){return e.miss[t]})}
-function errKeys(){return Object.keys(ERR).filter(function(k){var e=ERR[k];if(!e||!eqByName(e.n)||!errMissList(e).length){delete ERR[k];return false}return true})}
+function errKeys(){return Object.keys(ERR).filter(function(k){var e=ERR[k];if(!e||!eqByName(e.n)||!eqByName(e.n).r[e.rb]||!errMissList(e).length){delete ERR[k];return false}return true})}
 function errBadge(){var n=0;errKeys().forEach(function(k){n+=errMissList(ERR[k]).length});var b=$("errN");if(b){b.hidden=!n;b.textContent=n}}
 function errForce(k){var e=ERR[k],q=e&&eqByName(e.n);if(!q)return null;return {q:q,rb:e.rb,k:k,ev:e.ev||null}}
 function errPick(excl){var ks=errKeys().filter(function(k){return k!==excl});if(!ks.length)ks=errKeys();if(!ks.length)return null;
